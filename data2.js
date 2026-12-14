@@ -4,7 +4,7 @@
   const X = {
     influence: { statement: 'I designed Influence end to end at Providea, from the product requirements to a design system and a working web app.', steps: ['Wrote the PRD with the catalogue as the hook', 'Mapped flows for specialists, agencies and KOLs', 'Built the design system and hi-fi screens in Figma', 'Built and tested the web app in rounds'] },
     simako: { statement: 'I led design for SIMAKO at Muara Studio, from the first pitch to user acceptance testing with museum staff.', steps: ['Mapped how registrars, curators and conservators work', 'Designed collection, storage, loan and report modules', 'Set the type scale, condition colours and components', 'Ran UAT and refined the interface with users'] },
-    avp: { statement: 'I redesign dashboard modules with business analysts and engineers, and keep every module on one design system.', steps: ['Gathered requirements with business analysts', 'Reworked information architecture and flows', 'Built and maintained the design system', 'Supported engineers through delivery'] },
+    avp: { statement: 'I redesigned dashboard modules with business analysts and engineers, and kept every module on one design system.', steps: ['Gathered requirements with business analysts', 'Reworked information architecture and flows', 'Built and maintained the design system', 'Supported engineers through delivery'] },
     jalana: { statement: 'I own the product and its design: the app for phone and tablet, the CMS, the promo site and the investor story.', steps: ['Defined the visitor journey from arrival to notebook', 'Designed phone and tablet screens together', 'Designed the CMS for museum teams', 'Made the promo site, deck and motion film'] },
     abhitek: { statement: 'I designed and built the web console and the field app, then checked both against real work scenarios.', steps: ['Turned client decisions into product scope', 'Designed the console for the office', 'Designed the phone app for field conditions', 'Built both front ends and the demo site'] },
     muaraapp: { statement: 'I designed the interface and visual assets with my academy team, using a challenge-based learning framework.', steps: ['Researched student tours with the museum', 'Designed the AR modules and interface', 'Created the visual assets', 'Tested and exhibited at the museum'], yt: '7tJlfobtm6U', ytStart: 3 },
@@ -17,6 +17,10 @@
 
   D.xp[0] = ['Oct 2026 · Present', 'Product Designer (project based)', 'Providea', 'Shaped the brand and designed Influence and Loyalty, two SaaS products.'];
   D.xp[1] = ['May 2026 · Aug 2026', 'Product Designer (project based)', 'Albarsha Group', 'Roster KOL platform, a community app concept and pitch decks.'];
+  // Roles and short contracts sit in two lists, same as the CV (14 Dec 2026).
+  const short = ['Providea', 'Albarsha Group', 'Solusi Digital Ekosistem (Indosat)', 'The Digital Cellar', 'Flexy Teknologi Global'];
+  D.xpShort = short.map((n) => D.xp.find((x) => x[2] === n));
+  D.xp = D.xp.filter((x) => !short.includes(x[2]));
 
   const fig = (key) => `https://embed.figma.com/slides/${key}?embed-host=share`;
   // Row: [name, note, link or null, modal or null]. First 7 show, the rest sit behind "See more".
@@ -29,7 +33,7 @@
       ['Moto Ijo', 'EV dealer', 'https://muara-studio.github.io/motoijo/'],
       ['Berkah Prima Karya', 'Glass and aluminium', 'https://berkahprimakarya.com/'],
       ['PARAS by Muara', 'Studio experiment', 'https://paras.muarastudio.com'],
-      ['Providea Loyalty', 'Product demo', 'https://muara-studio.github.io/providea/loyalty/'],
+      ['Providea Loyalty', 'Product demo', 'https://loyalty.providea.com.au/'],
       ['Bali Strat', 'Property advisory', 'https://www.balistrat.com/'],
       ['Sinar Digital Printing', 'Merchandise print', 'https://sinardigitalprinting.vercel.app'],
       ['Full Senyum', 'Print and souvenir', 'https://full-senyum.github.io'],
@@ -38,11 +42,11 @@
       ['KACA Kreatif', 'Creative agency', 'https://www.kacakreatif.com/']
     ]],
     ['Exhibitions and activations', [
-      ['Pameran Repatriasi', 'Museum Nasional, 2023', null, { img: 'repatriasi-1', text: 'An exhibition of relics returned to Indonesia, including the Singhasari statues. Muara Studio worked with Historia, the National Museum of Indonesia and the Ministry of Education and Culture on the digital experience.', facts: [['Venue', 'Museum Nasional Indonesia'], ['Year', '2023'], ['Role', 'Managing Partner, Muara Studio'], ['Made', 'Kiosks, website access, games']] }],
+      ['Pameran Repatriasi', 'Museum Nasional, 2023', null, { img: 'repatriasi-1', text: 'An exhibition of relics returned to Indonesia, including the Singhasari statues. Muara Studio worked with Historia, the National Museum of Indonesia and the Ministry of Education and Culture on the digital experience.', facts: [['Venue', 'Museum Nasional Indonesia'], ['Year', '2023'], ['Role', 'Product Designer, Co-Founder, Muara Studio'], ['Made', 'Kiosks, website access, games']] }],
       ['Repatriasi 2.0 Pitamaha', 'Museum Nasional, 2024', null, { img: 'repatriasi-1', text: 'The second edition. Interactive kiosks and gamified experiences built on the MDA and Octalysis frameworks, with 3D-scanned artifacts and AR content.', facts: [['Role', 'Lead UX Designer'], ['Visitor interaction', 'Up 89%'], ['Visitor retention', 'Up 30%'], ['Delivery', '2 months']], link: ['Open the project page', 'work.html?k=repatriasi'] }],
       ['Pameran Sunting', 'Museum Nasional, 2025', null, { img: 'sunting-1', text: 'Interactive pieces for an exhibition at Museum Nasional: visitor reflections, live polling on screen and a digital archive kiosk.', facts: [['Venue', 'Museum Nasional Indonesia'], ['Year', '2025'], ['Made', 'Reflections, live polling, digital archive']] }],
       ['Pameran NYALA', 'Galeri Nasional, 2025', null, { img: 'nyala-1', text: 'Interactive pieces for an exhibition at Galeri Nasional: a diary turned into an interactive archive, an AI persona to talk with, and side-by-side painting comparison.', facts: [['Venue', 'Galeri Nasional Indonesia'], ['Year', '2025'], ['Made', 'Interactive archive, AI persona, comparison tool']] }],
-      ['VinFast VF3 launch', 'IIMS 2025', null, { vid: 'vinfast-hero', text: 'An AR configurator for the VinFast VF3 launch at JIExpo Kemayoran. Visitors see the car in 360 degrees, switch between 8 colours and place it on the booth floor through the camera.', facts: [['Event', 'IIMS 2025, Jakarta'], ['Role', 'Managing Partner, Muara Studio'], ['Made', 'AR configurator for iPad']], more: ['vinfast-4', 'vinfast-5', 'vinfast-3'], link: ['Open the project page', 'work.html?k=vinfast'] }],
+      ['VinFast VF3 launch', 'IIMS 2025', null, { vid: 'vinfast-hero', text: 'An AR configurator for the VinFast VF3 launch at JIExpo Kemayoran. Visitors see the car in 360 degrees, switch between 8 colours and place it on the booth floor through the camera.', facts: [['Event', 'IIMS 2025, Jakarta'], ['Role', 'Product Designer, Co-Founder, Muara Studio'], ['Made', 'AR configurator for iPad']], more: ['vinfast-4', 'vinfast-5', 'vinfast-3'], link: ['Open the project page', 'work.html?k=vinfast'] }],
       ['VinFast showroom AR', 'Roadshow, 2025', null, { vid: 'vinfast-ar', text: 'The AR experience continued after the launch as part of a longer partnership for roadshows and showrooms.', facts: [['Year', '2025'], ['Made', 'AR app for showroom and roadshow use']], more: ['vinfast-5', 'vinfast-3', 'vinfast-4'] }]
     ]],
     ['Products, concepts and decks', [

@@ -65,7 +65,9 @@
 
   // ── Services, experience
   $('#services-rows').innerHTML = D.services.map((s, i) => `<div class="reveal"><small>0${i + 1}</small><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p><div class="pills">${s[2].map((x) => `<span>${esc(x)}</span>`).join('')}</div></div>`).join('');
-  $('#xp').innerHTML = D.xp.map((x, i) => `<li class="reveal"><span class="n">${i + 1})</span><div><small>${esc(x[0])}</small><h3>${esc(x[1])} <i>at</i> <b>${esc(x[2])}</b></h3><p>${esc(x[3])}</p></div></li>`).join('');
+  const xpRows = (rows) => rows.map((x, i) => `<li class="reveal"><span class="n">${i + 1})</span><div><small>${esc(x[0])}</small><h3>${esc(x[1])} <i>at</i> <b>${esc(x[2])}</b></h3><p>${esc(x[3])}</p></div></li>`).join('');
+  $('#xp').innerHTML = xpRows(D.xp);
+  $('#xp-short').innerHTML = xpRows(D.xpShort);
   $('#talkPlayer').innerHTML = player('8dJPfvxFz30', 7075, 'Starts at 1:57:55');
 
   // ── More work: first 7 rows, the rest behind "See more"; rows with a preview open a modal
