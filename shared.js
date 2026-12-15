@@ -16,6 +16,9 @@ window.TA = (() => {
     repatriasi: (p) => `${img('sunting-1', '')}${img('nyala-1', '')}${img('repatriasi-1', p.name + ' kiosks and games')}<span class="w">Repatriasi</span>`,
     vinfast: (p) => `<span class="w">VF3<br>in AR</span><img src="media/vinfast-hero.jpg" alt="" loading="lazy">${img('vinfast-4', p.name + ' configurator screen')}<div class="sw">${['#F2C230', '#E94B3C', '#2F6BFF', '#1FA97A', '#F4F4F4', '#111'].map((c) => `<i style="background:${c}"></i>`).join('')}</div>`,
     albarsha: (p) => `<div class="flow"><span class="chip glass">Work</span><span class="chip glass">Capabilities</span><span class="chip glass">Network</span></div>${img('albarsha-2', '')}${img('albarsha-1', p.name + ' home page')}`,
+    taker: (p) => `${img('taker-1', p.name + ' product page with the 3D bag')}${img('taker-6', '')}<span class="chip">One bag, a fabric per print</span>`,
+    casay: (p) => `${img('casay-1', p.name + ' 3D rebar section')}${img('casay-5', '')}<span class="chip">A frame that builds as you scroll</span>`,
+    tiffani: (p) => `${img('tiff-1', p.name + ' hero with the window scene')}${img('tiff-6', '')}<span class="chip">English and Indonesian</span>`,
     cribl: (p) => `<img src="media/cribl-hero.jpg" alt="" loading="lazy">${img('cribl-1', p.name + ' game screen')}<span class="chip">5 letters · 10 tries · 2 minutes</span>`
   };
   const cover = (p) => `<div class="cov c-${p.id}">${covers[p.id](p)}</div>`;

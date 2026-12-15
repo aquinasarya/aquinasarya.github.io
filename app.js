@@ -56,7 +56,7 @@
   $('#marquee').innerHTML = names + names;
 
   // ── Work cards: each opens its own page
-  $('#workGrid').innerHTML = D.projects.map((p, i) => `
+  $('#workGrid').innerHTML = D.projects.filter((p) => !p.more).map((p, i) => `
     <a class="wcard reveal" href="work.html?k=${p.id}">
       ${cover(p)}<span class="wtag">${esc(p.type)}</span>
       <span class="wcap"><span><b>${esc(p.name)}</b><small>${esc(p.sub)}</small></span><i aria-hidden="true">↗</i></span>
