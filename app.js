@@ -55,13 +55,8 @@
   const names = D.partners.map((p) => `<img src="img/logos/${p[1]}.png" alt="${esc(p[0])}" style="height:${p[2] || 48}px">`).join('');
   $('#marquee').innerHTML = names + names;
 
-  // ── Work cards: each opens its own page
-  $('#workGrid').innerHTML = D.projects.filter((p) => !p.more).map((p, i) => `
-    <a class="wcard reveal" href="work.html?k=${p.id}">
-      ${cover(p)}<span class="wtag">${esc(p.type)}</span>
-      <span class="wcap"><span><b>${esc(p.name)}</b><small>${esc(p.sub)}</small></span><i aria-hidden="true">↗</i></span>
-      <span class="wnum">${String(i + 1).padStart(2, '0')}</span>
-    </a>`).join('');
+  // ── Work cards: each opens its own page (the static build writes the same markup into index.html)
+  $('#workGrid').innerHTML = window.TA.cards(D);
 
   // ── Services, experience
   $('#services-rows').innerHTML = D.services.map((s, i) => `<div class="reveal"><small>0${i + 1}</small><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p><div class="pills">${s[2].map((x) => `<span>${esc(x)}</span>`).join('')}</div></div>`).join('');
@@ -71,16 +66,7 @@
   $('#talkPlayer').innerHTML = player('8dJPfvxFz30', 7075, 'Starts at 1:57:55');
 
   // ── More work: first 7 rows, the rest behind "See more"; rows with a preview open a modal
-  const SHOW = 7, chev = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 6 5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  $('#more-lists').innerHTML = D.more.map((g, gi) => {
-    const rows = g[1].map((r, i) => {
-      const inner = `<b>${esc(r[0])}</b><small>${esc(r[1])}</small>`;
-      const el = r[3] ? `<button type="button" data-g="${gi}" data-i="${i}" aria-haspopup="dialog">${inner}</button>` : r[2] ? `<a href="${esc(r[2])}" target="_blank" rel="noopener">${inner}</a>` : `<div>${inner}</div>`;
-      return `<li${i >= SHOW ? ' class="extra"' : ''}>${el}</li>`;
-    }).join('');
-    const more = g[1].length > SHOW ? `<button class="seemore" type="button" aria-expanded="false"><span>See ${g[1].length - SHOW} more</span>${chev}</button>` : '';
-    return `<div class="reveal"><h3>${esc(g[0])}</h3><ul>${rows}</ul>${more}</div>`;
-  }).join('');
+  $('#more-lists').innerHTML = window.TA.moreLists(D);
 
   // ── Modal: event snippet, deck preview, CV preview
   const dlg = $('#modal'), body = $('#modalBody');
